@@ -12,6 +12,13 @@ It's almost a direct implementation of the Bitcoin protocol.
 
 It includes a node that verifies transactions and mines blocks, a wallet that can sign and send transactions and a lot of libraries to help with the implementation, such as the serialization library, the signature library, Base58 and Bech32, etc. The node supports `P2PK`, `P2PKH`, `P2SH`, `P2WPKH` and `P2WSH` scripts.
 
+Some of the things it does on chain:
+
+- **Script interpreter.** A stack machine that runs `ScriptSig + ScriptPubKey` byte by byte, including `OP_CHECKSIG`, `OP_CHECKMULTISIG`, P2SH redeem scripts and SegWit v0 witnesses.
+- **ECDSA on secp256k1.** Signatures are created and verified with elliptic curve arithmetic in Solidity, without `ecrecover`.
+- **Mining.** The node starts from the same genesis block as Bitcoin, builds the coinbase transaction and the merkle root, recalculates the difficulty every 2016 blocks and searches for a nonce.
+- **Serialization.** Transactions, blocks, public keys and signatures are encoded and parsed in Bitcoin's own formats, including Varint, Base58 and Bech32.
+
 There are some differences either because of the limitations of Solidity or I was too lazy.
 
 The main differences are:
